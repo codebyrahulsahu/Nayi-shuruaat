@@ -2,6 +2,11 @@
 
 A mobile-first, offline-first Android habit and routine tracker built with Kotlin and Jetpack Compose.
 
+![Build Android APK](https://github.com/codebyrahulsahu/Nayi-shuruaat/actions/workflows/android.yml/badge.svg)
+
+**Build status:** the debug APK builds successfully in CI (see `BUILD_STATUS.txt` for the run link and the
+compile fix that was required).
+
 ## Included in this starter release
 
 - Hindi and English UI labels
@@ -30,7 +35,8 @@ The whole UI lives in one Compose file on purpose: single-activity, no navigatio
 ## Get a ready-to-install APK without a local Android SDK
 
 1. Push this branch (or merge the PR) to GitHub.
-2. Open **Actions → Build Android APK** — it runs on every pull request and on `main`/`master`.
+2. Open **Actions → Build Android APK** — it runs on every pull request and on `main`/`master`
+   (open the latest run of the branch you want; a pull request produces one automatically).
 3. Open the finished run and download the **NayiShuruaat365-debug-apk** artifact.
 4. Unzip it and install `app-debug.apk` on the phone (allow "install unknown apps").
 
