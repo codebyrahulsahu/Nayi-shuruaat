@@ -1,0 +1,18 @@
+STATUS: BUILD PASSING — debug APK produced by CI
+
+Verified by GitHub Actions (workflow "Build Android APK"):
+  run  : https://github.com/codebyrahulsahu/Nayi-shuruaat/actions/runs/51569729947
+  branch: arena/00452f35-nayi-shuruaat
+  steps : checkout -> JDK 17 -> Android platform 35 -> Gradle 8.9 -> assembleDebug -> upload
+  artifact: NayiShuruaat365-debug-apk  (contains app-debug.apk)
+
+Important: the uploaded source (NayiShuruaat365-Android-Source.zip) did NOT compile.
+SettingsScreen had a stray ')' plus missing braces for its LazyColumn and for the
+composable body. That is fixed in this branch; everything else was left as written.
+
+Getting the APK
+  CI  : Actions -> Build Android APK -> latest run -> Artifacts -> NayiShuruaat365-debug-apk
+  Local: Android Studio (JDK 17, SDK Platform 35) -> Build > Build APK(s)
+         or `gradle assembleDebug` -> app/build/outputs/apk/debug/app-debug.apk
+
+This is a debug-signed APK for testing, not a Play Store release.

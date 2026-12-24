@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App dark background (matches the in-app default theme) -->
+    <color name="brand_night">#0B1220</color>
+    <color name="brand_accent">#32C98B</color>
+    <color name="ic_launcher_background">#0B1220</color>
+</resources>

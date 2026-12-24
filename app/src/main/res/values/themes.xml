@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.NayiShuruaat365" parent="android:Theme.Material.Light.NoActionBar">
+        <!-- Avoid a white flash before Compose draws the dark dashboard -->
+        <item name="android:windowBackground">@color/brand_night</item>
+        <item name="android:statusBarColor">@color/brand_night</item>
+        <item name="android:navigationBarColor">@color/brand_night</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+</resources>
