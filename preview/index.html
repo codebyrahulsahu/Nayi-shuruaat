@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nayi Shuruaat — App Preview</title>
+<style>
+  :root{
+    --saffron:#FF6B2C;
+    --saffron-deep:#E24A12;
+    --indigo:#4B3FA8;
+    --indigo-deep:#2A1F6B;
+    --teal:#0FA292;
+    --cream:#FFF8F2;
+    --ink:#17121F;
+    --soft:#5E5566;
+    --line:#EDE3DA;
+    --surface:#ffffff;
+    --tint:#F6EDE6;
+    --nav:#ffffff;
+    --night:#0F0D16;
+    --night-surface:#181524;
+    --night-hi:#232030;
+    --night-line:#302B3D;
+    --night-text:#F3EFF7;
+    --night-soft:#B4ACC2;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:radial-gradient(1200px 600px at 15% -10%, #FFE6D5 0%, transparent 55%),
+               radial-gradient(900px 500px at 90% 0%, #E7E3FF 0%, transparent 50%),
+               #FBF7F2;
+    color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    padding:36px 20px 64px;
+  }
+  .page{max-width:1480px;margin:0 auto}
+  header.top{display:flex;flex-wrap:wrap;align-items:flex-end;gap:16px;margin-bottom:8px}
+  .brand{font-size:30px;font-weight:800;letter-spacing:-.8px;line-height:1.05;margin:0}
+  .brand span{background:linear-gradient(90deg,var(--saffron),var(--indigo));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .tagline{margin:6px 0 0;color:var(--soft);font-size:14px;max-width:620px;line-height:1.5}
+  .meta{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 30px}
+  .tag{font-size:11.5px;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--soft);
+       background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 12px}
+  .gallery{display:flex;flex-wrap:wrap;gap:34px;justify-content:flex-start}
+  .frame{width:320px}
+  .frame h3{font-size:13px;font-weight:700;margin:0 0 10px 4px;color:var(--soft);letter-spacing:.3px;text-transform:uppercase}
+  .phone{
+    width:320px;height:660px;border-radius:38px;background:var(--cream);
+    border:9px solid #14111B;box-shadow:0 26px 50px -18px rgba(23,18,31,.42), 0 2px 0 rgba(255,255,255,.4) inset;
+    overflow:hidden;position:relative;display:flex;flex-direction:column;
+  }
+  .phone.dark{background:var(--night);border-color:#000}
+  .status{display:flex;justify-content:space-between;align-items:center;padding:9px 18px 4px;font-size:11px;font-weight:700;color:var(--ink)}
+  .dark .status{color:var(--night-text)}
+  .status .dots{display:flex;gap:4px;align-items:center}
+  .status .dots i{display:block;width:4px;height:7px;border-radius:1px;background:currentColor;opacity:.75}
+  .status .dots i:nth-child(2){height:9px}
+  .status .dots i:nth-child(3){height:11px}
+  .battery{width:18px;height:9px;border:1.4px solid currentColor;border-radius:2.5px;position:relative;opacity:.85}
+  .battery::after{content:"";position:absolute;inset:1.5px;right:5px;background:currentColor;border-radius:1px}
+  .screen{flex:1;overflow:hidden;display:flex;flex-direction:column}
+  .scroll{padding:10px 16px 0;flex:1;overflow:hidden;display:flex;flex-direction:column;gap:12px}
+  .dark .scroll{color:var(--night-text)}
+
+  /* shared bits */
+  .row{display:flex;align-items:center;gap:10px}
+  .between{justify-content:space-between}
+  .grow{flex:1;min-width:0}
+  .muted{color:var(--soft);font-size:11.5px;line-height:1.45}
+  .dark .muted{color:var(--night-soft)}
+  .h1{font-size:21px;font-weight:800;letter-spacing:-.5px;line-height:1.2;margin:0}
+  .h2{font-size:15.5px;font-weight:700;letter-spacing:-.2px;margin:0}
+  .h3{font-size:12.5px;font-weight:700;margin:0}
+  .pill{display:inline-flex;align-items:center;gap:5px;background:#FFE5D6;color:#8A2E00;
+        border-radius:999px;padding:5px 10px;font-size:11px;font-weight:700;white-space:nowrap}
+  .dark .pill{background:#5A2408;color:#FFDDCB}
+  .avatar{width:38px;height:38px;border-radius:999px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px;
+          background:linear-gradient(135deg,var(--saffron),var(--indigo));flex:none}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:13px}
+  .dark .card{background:var(--night-surface);border-color:var(--night-line)}
+  .section-title{display:flex;justify-content:space-between;align-items:center;margin-top:2px}
+  .section-title .link{font-size:11.5px;font-weight:700;color:var(--saffron)}
+
+  /* focus card */
+  .focus{border-radius:24px;padding:16px;color:#fff;position:relative;overflow:hidden;
+         background:linear-gradient(135deg,#FF8A3D,#E24A12);box-shadow:0 14px 26px -14px rgba(226,74,18,.75)}
+  .focus::after{content:"";position:absolute;width:150px;height:150px;border-radius:999px;background:rgba(255,255,255,.12);top:-52px;right:-40px}
+  .label{font-size:9.5px;letter-spacing:1.2px;font-weight:800;opacity:.9;text-transform:uppercase}
+  .ring{width:62px;height:62px;border-radius:999px;display:grid;place-items:center;flex:none;
+        background:conic-gradient(#fff 0 42%, rgba(255,255,255,.28) 42% 100%)}
+  .ring > span{width:46px;height:46px;border-radius:999px;background:linear-gradient(135deg,#FF8A3D,#E24A12);
+        display:grid;place-items:center;font-size:11px;font-weight:800}
+  .cta{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#B33C0B;font-weight:800;font-size:11.5px;
+       border-radius:999px;padding:8px 13px;margin-top:12px}
+
+  /* week */
+  .week{display:flex;gap:5px}
+  .week .d{flex:1;text-align:center}
+  .week .d b{display:block;font-size:9.5px;color:var(--soft);font-weight:700;margin-bottom:5px}
+  .dark .week .d b{color:var(--night-soft)}
+  .week .d i{display:grid;place-items:center;height:33px;border-radius:11px;font-size:11.5px;font-weight:700;font-style:normal;
+             background:var(--surface);color:var(--soft);border:1px solid var(--line)}
+  .dark .week .d i{background:var(--night-surface);border-color:var(--night-line);color:var(--night-soft)}
+  .week .d.done i{background:#FFE5D6;color:#8A2E00;border-color:#FFE5D6}
+  .week .d.today i{background:var(--saffron);color:#fff;border-color:var(--saffron)}
+
+  /* tasks */
+  .task{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);
+        border-radius:18px;padding:10px 12px}
+  .dark .task{background:var(--night-surface);border-color:var(--night-line)}
+  .emoji{width:34px;height:34px;border-radius:12px;background:var(--tint);display:grid;place-items:center;font-size:15px;flex:none}
+  .dark .emoji{background:var(--night-hi)}
+  .check{width:24px;height:24px;border-radius:999px;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;
+         color:#fff;font-size:12px;font-weight:800}
+  .check.on{background:var(--saffron);border-color:var(--saffron)}
+  .task .t{font-size:12.5px;font-weight:700;line-height:1.25}
+  .task .m{font-size:10.5px;color:var(--soft);margin-top:2px}
+  .dark .task .m{color:var(--night-soft)}
+
+  /* quote */
+  .quote{border-radius:20px;padding:15px;background:linear-gradient(135deg,#E7E3FF,#FFE5D6)}
+  .dark .quote{background:linear-gradient(135deg,#362B8C,#5A2408);color:var(--night-text)}
+  .quote p{font-size:13px;font-weight:700;margin:2px 0 6px;line-height:1.35;color:#221A4D}
+  .dark .quote p{color:#E6E1FF}
+  .quote small{font-size:10px;letter-spacing:.6px;text-transform:uppercase;font-weight:700;color:#5C528F}
+  .dark .quote small{color:#C5BCFF}
+
+  /* journeys */
+  .jcard{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:13px}
+  .dark .jcard{background:var(--night-surface);border-color:var(--night-line)}
+  .jicon{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:19px;flex:none}
+  .bar{height:7px;border-radius:999px;background:var(--tint);overflow:hidden;margin-top:11px}
+  .dark .bar{background:var(--night-hi)}
+  .bar > b{display:block;height:100%;border-radius:999px}
+  .chips{display:flex;gap:7px}
+  .chip{font-size:11px;font-weight:700;border-radius:999px;padding:6px 12px;border:1px solid var(--line);color:var(--soft);background:#fff}
+  .dark .chip{background:var(--night-surface);border-color:var(--night-line);color:var(--night-soft)}
+  .chip.on{background:var(--saffron);border-color:var(--saffron);color:#fff}
+  .fab{position:absolute;right:16px;bottom:74px;display:inline-flex;align-items:center;gap:7px;background:var(--saffron);color:#fff;
+       font-size:12px;font-weight:800;border-radius:999px;padding:12px 17px;box-shadow:0 12px 22px -10px rgba(255,107,44,.9)}
+
+  /* explore grid */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .chal{border-radius:20px;padding:12px;color:#fff;min-height:112px;display:flex;flex-direction:column;justify-content:flex-end;gap:2px}
+  .chal .top{font-size:20px;margin-bottom:auto}
+  .chal b{font-size:12px;font-weight:800;line-height:1.2}
+  .chal small{font-size:9.5px;opacity:.88;font-weight:600}
+
+  /* detail */
+  .dhead{padding:12px 16px 22px;color:#fff;background:linear-gradient(150deg,#FF8A3D,#E24A12 65%,#C0392B);position:relative;overflow:hidden}
+  .dhead::after{content:"";position:absolute;width:200px;height:200px;border-radius:999px;background:rgba(255,255,255,.1);top:-70px;right:-70px}
+  .back{width:32px;height:32px;border-radius:999px;background:rgba(255,255,255,.24);display:grid;place-items:center;font-size:15px}
+  .dhead .streak{background:rgba(255,255,255,.24);border-radius:999px;padding:6px 11px;font-size:11px;font-weight:700}
+  .ms{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+  .dark .ms{background:var(--night-surface);border-color:var(--night-line)}
+  .ms.done{border-color:#F0B79A}
+  .msnum{width:24px;height:24px;border-radius:999px;background:var(--tint);display:grid;place-items:center;font-size:10.5px;font-weight:800;color:var(--soft);flex:none}
+  .ms.done .msnum{background:#FFE5D6;color:#C2410C}
+  .ms .tt{font-size:12px;font-weight:700}
+  .ms.done .tt{color:var(--soft);text-decoration:line-through}
+  .ms .nn{font-size:10.5px;color:var(--soft);margin-top:1px}
+  .btn{display:block;width:100%;text-align:center;background:var(--saffron-deep);color:#fff;border-radius:16px;padding:13px;
+       font-size:13px;font-weight:800;margin-top:2px}
+
+  /* onboarding */
+  .onb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 26px;text-align:center;gap:16px}
+  .orb{width:150px;height:150px;border-radius:999px;display:grid;place-items:center;
+       background:linear-gradient(135deg,var(--saffron),var(--indigo));box-shadow:0 22px 40px -20px rgba(75,63,168,.85)}
+  .orb > span{width:108px;height:108px;border-radius:999px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:44px}
+  .onb h2{font-size:24px;line-height:1.15;letter-spacing:-.7px;margin:0;font-weight:800}
+  .onb p{font-size:12.5px;color:var(--soft);line-height:1.5;margin:0}
+  .dotrow{display:flex;gap:5px;justify-content:center;margin:2px 0 6px}
+  .dotrow i{width:7px;height:7px;border-radius:999px;background:var(--line);display:block}
+  .dotrow i.on{width:20px;background:var(--saffron)}
+
+  /* profile */
+  .stats{display:flex;gap:8px}
+  .stat{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:10px}
+  .dark .stat{background:var(--night-surface);border-color:var(--night-line)}
+  .stat b{display:block;font-size:16px;font-weight:800;color:var(--saffron);line-height:1.1}
+  .stat small{font-size:9px;letter-spacing:.6px;text-transform:uppercase;color:var(--soft);font-weight:700}
+  .dark .stat small{color:var(--night-soft)}
+  .heat{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+  .heat i{height:20px;border-radius:6px;background:var(--tint);display:block}
+  .dark .heat i{background:var(--night-hi)}
+  .srow{display:flex;align-items:center;gap:11px;padding:11px 12px;border-bottom:1px solid var(--line)}
+  .dark .srow{border-color:var(--night-line)}
+  .srow:last-child{border-bottom:none}
+  .sicon{width:31px;height:31px;border-radius:11px;background:var(--tint);display:grid;place-items:center;font-size:14px;flex:none}
+  .dark .sicon{background:var(--night-hi)}
+  .switch{width:38px;height:22px;border-radius:999px;background:var(--saffron);position:relative;flex:none}
+  .switch::after{content:"";position:absolute;width:16px;height:16px;border-radius:999px;background:#fff;top:3px;right:3px}
+  .switch.off{background:var(--line)}
+  .switch.off::after{right:auto;left:3px}
+  .dark .switch.off{background:var(--night-line)}
+
+  /* bottom nav */
+  .nav{display:flex;justify-content:space-around;align-items:center;background:var(--nav);border-top:1px solid var(--line);
+       padding:9px 6px 12px;flex:none}
+  .dark .nav{background:var(--night-surface);border-color:var(--night-line)}
+  .nav .item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9px;font-weight:700;color:#9A93A6;width:56px}
+  .dark .nav .item{color:#6E667E}
+  .nav .item.on{color:var(--saffron)}
+  .nav .item svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+  .nav .item.on .pillwrap{background:#FFE5D6;border-radius:999px;padding:4px 11px}
+  .dark .nav .item.on .pillwrap{background:#5A2408}
+  .nav .pillwrap{display:grid;place-items:center;padding:4px 0}
+
+  footer.note{margin-top:40px;color:var(--soft);font-size:12.5px;line-height:1.6;max-width:820px}
+  footer.note code{background:#fff;border:1px solid var(--line);border-radius:6px;padding:1px 5px;font-size:11.5px}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <h1 class="brand">Nayi <span>Shuruaat</span></h1>
+      <p class="tagline">Native Android app · Kotlin + Jetpack Compose + Material 3 · UI-only build with dummy data. Ye HTML mockup sirf design preview hai — asli app isi design ko follow karti hai.</p>
+    </div>
+  </header>
+
+  <div class="meta">
+    <span class="tag">Kotlin</span>
+    <span class="tag">Jetpack Compose</span>
+    <span class="tag">Material 3</span>
+    <span class="tag">6 screens</span>
+    <span class="tag">Light + Dark</span>
+  </div>
+
+  <div class="gallery">
+
+    <!-- 1. ONBOARDING -->
+    <div class="frame">
+      <h3>1 · Onboarding</h3>
+      <div class="phone">
+        <div class="status">
+          <span>9:41</span>
+          <span class="dots"><i></i><i></i><i></i><span class="battery"></span></span>
+        </div>
+        <div class="screen">
+          <div class="row between" style="padding:6px 18px 0">
+            <span></span><span style="font-size:11.5px;font-weight:700;color:var(--soft)">Skip</span>
+          </div>
+          <div class="onb">
+            <div class="orb"><span>🌱</span></div>
+            <h2>Har badi cheez chhote kadam se shuru hoti hai</h2>
+            <p>Nayi Shuruaat aapko naye safar shuru karne me madad karta hai — chhote, roz ke kadmon me.</p>
+          </div>
+          <div class="dotrow"><i class="on"></i><i></i><i></i></div>
+          <div style="padding:0 22px 22px">
+            <div class="btn">Aage badhein</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. HOME -->
+    <div class="frame">
+      <h3>2 · Ghar (Home)</h3>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span class="dots"><i></i><i></i><i></i><span class="battery"></span></span></div>
+        <div class="screen">
+          <div class="scroll">
+            <div class="row">
+              <div class="grow">
+                <div class="muted" style="font-weight:700;letter-spacing:.8px;text-transform:uppercase;font-size:9.5px">Budhvaar, 24 December</div>
+                <div class="h1" style="margin-top:2px">Subah bakhair, Aarav</div>
+              </div>
+              <span class="pill">🔥 12 din</span>
+              <div class="avatar">A</div>
+            </div>
+
+            <div class="focus">
+              <div class="row between"><span class="label">Aaj ka focus</span><span style="font-size:17px">🌅</span></div>
+              <div class="row" style="margin-top:10px;align-items:center">
+                <div class="grow">
+                  <div style="font-size:15.5px;font-weight:800;line-height:1.25">Roz subah 6 baje uthna</div>
+                  <div style="font-size:11px;opacity:.88;margin-top:4px">Agla kadam: Aakhri hafta</div>
+                </div>
+                <div class="ring"><span>42%</span></div>
+              </div>
+              <div class="cta">Safar kholein →</div>
+            </div>
+
+            <div class="week">
+              <div class="d done"><b>S</b><i>22</i></div>
+              <div class="d done"><b>M</b><i>23</i></div>
+              <div class="d today"><b>T</b><i>24</i></div>
+              <div class="d"><b>W</b><i>25</i></div>
+              <div class="d"><b>T</b><i>26</i></div>
+              <div class="d"><b>F</b><i>27</i></div>
+              <div class="d"><b>S</b><i>28</i></div>
+            </div>
+
+            <div class="section-title"><span class="h2">Aaj ke kadam</span><span class="link">1/3 ho gaye</span></div>
+
+            <div class="task">
+              <div class="emoji">📚</div>
+              <div class="grow"><div class="t">20 minute padhai</div><div class="m">Kotlin · Chapter 4</div></div>
+              <div class="check on">✓</div>
+            </div>
+            <div class="task">
+              <div class="emoji">✍️</div>
+              <div class="grow"><div class="t">Journal me 5 line</div><div class="m">Aaj ka reflection</div></div>
+              <div class="check"></div>
+            </div>
+            <div class="task">
+              <div class="emoji">👟</div>
+              <div class="grow"><div class="t">30 minute walk</div><div class="m">Shaam 6:30 baje</div></div>
+              <div class="check"></div>
+            </div>
+
+            <div class="quote">
+              <small>Aaj ka vichar</small>
+              <p>“Har bada safar ek chhote kadam se shuru hota hai.”</p>
+            </div>
+          </div>
+
+          <div class="nav">
+            <div class="item on"><div class="pillwrap"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></div>Ghar</div>
+            <div class="item"><div class="pillwrap"><svg viewBox="0 0 24 24"><path d="M4 18 9 6l4 8 3-5 4 9"/></svg></div>Safar</div>
+            <div class="item"><div class="pillwrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div>Explore</div>
+            <div class="item"><div class="pillwrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"/></svg></div>Profile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. JOURNEYS -->
+    <div class="frame">
+      <h3>3 · Safar list</h3>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span class="dots"><i></i><i></i><i></i><span class="battery"></span></span></div>
+        <div class="screen">
+          <div class="scroll">
+            <div>
+              <div class="h1">Mere safar</div>
+              <div class="muted" style="margin-top:3px">4 safar chal rahe hain · 12 din ka streak</div>
+            </div>
+            <div class="chips"><span class="chip on">Active</span><span class="chip">Sab</span><span class="chip">Complete</span></div>
+
+            <div class="jcard">
+              <div class="row">
+                <div class="jicon" style="background:linear-gradient(135deg,#FF8A3D,#E24A12)">🌅</div>
+                <div class="grow">
+                  <div class="h3">Roz subah 6 baje uthna</div>
+                  <div class="muted">21 din ka safar · din 9</div>
+                </div>
+                <span style="font-size:12px;font-weight:800;color:var(--saffron)">60%</span>
+              </div>
+              <div class="bar"><b style="width:60%;background:#E24A12"></b></div>
+              <div class="row between" style="margin-top:9px">
+                <span class="muted" style="font-size:10px;letter-spacing:.5px;text-transform:uppercase;font-weight:700">3/5 kadam</span>
+                <span class="pill">🔥 12 din</span>
+              </div>
+            </div>
+
+            <div class="jcard">
+              <div class="row">
+                <div class="jicon" style="background:linear-gradient(135deg,#6C63E8,#2A1F6B)">💻</div>
+                <div class="grow">
+                  <div class="h3">Kotlin seekhna</div>
+                  <div class="muted">30 din ka safar · din 6</div>
+                </div>
+                <span style="font-size:12px;font-weight:800;color:var(--saffron)">50%</span>
+              </div>
+              <div class="bar"><b style="width:50%;background:#2A1F6B"></b></div>
+              <div class="row between" style="margin-top:9px">
+                <span class="muted" style="font-size:10px;letter-spacing:.5px;text-transform:uppercase;font-weight:700">2/4 kadam</span>
+                <span class="pill">🔥 6 din</span>
+              </div>
+            </div>
+
+            <div class="jcard">
+              <div class="row">
+                <div class="jicon" style="background:linear-gradient(135deg,#23C4A8,#0B7A6B)">🚶</div>
+                <div class="grow">
+                  <div class="h3">Roz 30 minute walk</div>
+                  <div class="muted">14 din ka safar · din 11</div>
+                </div>
+                <span style="font-size:12px;font-weight:800;color:var(--saffron)">75%</span>
+              </div>
+              <div class="bar"><b style="width:75%;background:#0B7A6B"></b></div>
+              <div class="row between" style="margin-top:9px">
+                <span class="muted" style="font-size:10px;letter-spacing:.5px;text-transform:uppercase;font-weight:700">3/4 kadam</span>
+                <span class="pill">🔥 11 din</span>
+              </div>
+            </div>
+
+            <div class="jcard" style="opacity:.96">
+              <div class="row">
+                <div class="jicon" style="background:linear-gradient(135deg,#FF8FA3,#C0392B)">📖</div>
+                <div class="grow">
+                  <div class="h3">Journal likhna</div>
+                  <div class="muted">10 din ka safar · din 2</div>
+                </div>
+                <span style="font-size:12px;font-weight:800;color:var(--saffron)">25%</span>
+              </div>
+              <div class="bar"><b style="width:25%;background:#C0392B"></b></div>
+            </div>
+          </div>
+
+          <div class="fab">＋ Nayi shuruaat</div>
+          <div class="nav">
+            <div class="item"><div class="pillwrap"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></div>Ghar</div>
+            <div class="item on"><div class="pillwrap"><svg viewBox="0 0 24 24"><path d="M4 18 9 6l4 8 3-5 4 9"/></svg></div>Safar</div>
+            <div class="item"><div class="pillwrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div>Explore</div>
+            <div class="item"><div class="pillwrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"/></svg></div>Profile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. EXPLORE -->
+    <div class="frame">
+      <h3>4 · Explore</h3>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span class="dots"><i></i><i></i><i></i><span class="battery"></span></span></div>
+        <div class="screen">
+          <div class="scroll">
+            <div>
+              <div class="h1">Kuch naya try karein</div>
+              <div class="muted" style="margin-top:3px">Chhote challenges · bada farak</div>
+            </div>
+
+            <div class="grid2">
+              <div class="chal" style="background:linear-gradient(135deg,#FFB547,#E24A12)"><div class="top">🍬</div><b>7 din no sugar</b><small>7 din · Health</small></div>
+              <div class="chal" style="background:linear-gradient(135deg,#6C63E8,#2A1F6B)"><div class="top">⌨️</div><b>30 din coding</b><small>30 din · Career</small></div>
+              <div class="chal" style="background:linear-gradient(135deg,#23C4A8,#0B7A6B)"><div class="top">🧘</div><b>21 din meditation</b><small>21 din · Mind</small></div>
+              <div class="chal" style="background:linear-gradient(135deg,#FF8A3D,#C0392B)"><div class="top">🌄</div><b>14 din early rise</b><small>14 din · Discipline</small></div>
+              <div class="chal" style="background:linear-gradient(135deg,#FF8FA3,#B0306B)"><div class="top">📓</div><b>10 din journal</b><small>10 din · Mind</small></div>
+              <div class="chal" style="background:linear-gradient(135deg,#4B3FA8,#17B8A6)"><div class="top">📖</div><b>30 din reading</b><small>30 din · Growth</small></div>
+            </div>
+
+            <div class="card" style="display:flex;gap:11px;align-items:center">
+              <div class="emoji">✨</div>
+              <div class="grow"><div class="h3">Koi bhi challenge tap karein</div><div class="muted">Turant aapke safar me add ho jayega.</div></div>
+            </div>
+          </div>
+
+          <div class="nav">
+            <div class="item"><div class="pillwrap"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></div>Ghar</div>
+            <div class="item"><div class="pillwrap"><svg viewBox="0 0 24 24"><path d="M4 18 9 6l4 8 3-5 4 9"/></svg></div>Safar</div>
+            <div class="item on"><div class="pillwrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div>Explore</div>
+            <div class="item"><div class="pillwrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"/></svg></div>Profile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. JOURNEY DETAIL -->
+    <div class="frame">
+      <h3>5 · Safar detail</h3>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span class="dots"><i></i><i></i><i></i><span class="battery"></span></span></div>
+        <div class="screen" style="overflow:hidden">
+          <div class="dhead">
+            <div class="row between"><div class="back">←</div><div class="streak">🔥 12 din</div></div>
+            <div style="font-size:30px;margin-top:16px">🌅</div>
+            <div style="font-size:18px;font-weight:800;letter-spacing:-.4px;margin-top:6px">Roz subah 6 baje uthna</div>
+            <div style="font-size:11px;opacity:.88;margin-top:2px">21 din ka safar · din 9</div>
+            <div class="row" style="margin-top:16px;gap:16px">
+              <div class="ring" style="width:66px;height:66px"><span style="width:50px;height:50px;background:linear-gradient(135deg,#FF8A3D,#C0392B);font-size:11px">60%</span></div>
+              <div>
+                <div class="label" style="opacity:.75">Din</div>
+                <div style="font-size:14px;font-weight:800;margin-bottom:6px">12/21</div>
+                <div class="label" style="opacity:.75">Kadam</div>
+                <div style="font-size:14px;font-weight:800">3/5</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="padding:14px 16px 0;display:flex;flex-direction:column;gap:8px;overflow:hidden">
+            <div class="section-title" style="margin:0 0 2px"><span class="h2">Milestones</span><span class="link">3/5 poore</span></div>
+            <div class="ms done"><div class="msnum">1</div><div class="grow"><div class="tt">Alarm set karein</div><div class="nn">Raat 10:30 baje</div></div><div class="check on">✓</div></div>
+            <div class="ms done"><div class="msnum">2</div><div class="grow"><div class="tt">Pehle 7 din</div><div class="nn">Bina snooze uthna</div></div><div class="check on">✓</div></div>
+            <div class="ms done"><div class="msnum">3</div><div class="grow"><div class="tt">Aadha safar</div><div class="nn">11 din tak consistent</div></div><div class="check on">✓</div></div>
+            <div class="ms"><div class="msnum">4</div><div class="grow"><div class="tt">Aakhri hafta</div><div class="nn">17 din tak consistent</div></div><div class="check"></div></div>
+            <div class="ms"><div class="msnum">5</div><div class="grow"><div class="tt">21 din poore</div><div class="nn">Nayi aadat ban gayi</div></div><div class="check"></div></div>
+            <div class="btn">✓ Aaj ka kadam poora karein</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. PROFILE (DARK) -->
+    <div class="frame">
+      <h3>6 · Profile (dark mode)</h3>
+      <div class="phone dark">
+        <div class="status"><span>9:41</span><span class="dots"><i></i><i></i><i></i><span class="battery"></span></span></div>
+        <div class="screen">
+          <div class="scroll">
+            <div class="h1" style="color:var(--night-text)">Profile</div>
+
+            <div class="card row">
+              <div class="avatar" style="width:48px;height:48px;font-size:17px">A</div>
+              <div class="grow">
+                <div class="h3" style="color:var(--night-text)">Aarav</div>
+                <div class="muted">Nayi shuruaat · din 12</div>
+              </div>
+              <span class="pill">🔥 12</span>
+            </div>
+
+            <div class="stats">
+              <div class="stat"><b style="color:#FF9B6B">4</b><small>Safar</small></div>
+              <div class="stat"><b style="color:#C5BCFF">9</b><small>Kadam</small></div>
+              <div class="stat"><b style="color:#6FE0CE">1/3</b><small>Aaj</small></div>
+            </div>
+
+            <div class="card">
+              <div class="h3" style="color:var(--night-text)">Is mahine ki consistency</div>
+              <div class="heat" style="margin-top:10px">
+                <i style="background:#FF6B2C"></i><i style="background:#8A3A16"></i><i style="background:#3A2A22"></i><i style="background:#5A2408"></i><i style="background:#FF6B2C"></i><i style="background:#3A2A22"></i><i style="background:#8A3A16"></i>
+                <i style="background:#5A2408"></i><i style="background:#FF6B2C"></i><i style="background:#FF6B2C"></i><i style="background:#8A3A16"></i><i style="background:#3A2A22"></i><i style="background:#5A2408"></i><i style="background:#FF6B2C"></i>
+                <i style="background:#8A3A16"></i><i style="background:#FF6B2C"></i><i style="background:#FF6B2C"></i><i style="background:#5A2408"></i><i style="background:#3A2A22"></i><i style="background:#8A3A16"></i><i style="background:#FF6B2C"></i>
+                <i style="background:#3A2A22"></i><i style="background:#8A3A16"></i><i style="background:#FF6B2C"></i><i style="background:#FF6B2C"></i><i style="background:#FF6B2C"></i><i style="background:#5A2408"></i><i style="background:#8A3A16"></i>
+              </div>
+            </div>
+
+            <div class="card" style="padding:0;overflow:hidden">
+              <div class="srow"><div class="sicon">🌙</div><div class="grow"><div class="h3" style="color:var(--night-text)">Dark mode</div><div class="muted">Raato ke liye aaramdayak</div></div><div class="switch"></div></div>
+              <div class="srow"><div class="sicon">🔔</div><div class="grow"><div class="h3" style="color:var(--night-text)">Roz ke reminders</div><div class="muted">Subah 7:00 baje</div></div><div class="switch"></div></div>
+              <div class="srow"><div class="sicon">🌐</div><div class="grow"><div class="h3" style="color:var(--night-text)">Bhasha</div><div class="muted">Hinglish</div></div><span class="muted">›</span></div>
+              <div class="srow"><div class="sicon">ℹ️</div><div class="grow"><div class="h3" style="color:var(--night-text)">App ke baare me</div><div class="muted">Version 1.0.0</div></div><span class="muted">›</span></div>
+            </div>
+          </div>
+
+          <div class="nav">
+            <div class="item"><div class="pillwrap"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9.5V21h13V9.5"/></svg></div>Ghar</div>
+            <div class="item"><div class="pillwrap"><svg viewBox="0 0 24 24"><path d="M4 18 9 6l4 8 3-5 4 9"/></svg></div>Safar</div>
+            <div class="item"><div class="pillwrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></div>Explore</div>
+            <div class="item on"><div class="pillwrap"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c0-3.6 3.1-5.6 7-5.6s7 2 7 5.6"/></svg></div>Profile</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <footer class="note">
+    <strong>Kaise chalayein:</strong> project ko Android Studio me kholein (<code>File → Open</code>), Gradle sync hone dein,
+    phir <code>Run ▶</code> dabayein. Ya terminal me <code>./gradlew assembleDebug</code> — APK
+    <code>app/build/outputs/apk/debug/</code> me milegi.
+  </footer>
+</div>
+</body>
+</html>
