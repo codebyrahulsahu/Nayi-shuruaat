@@ -1,0 +1,2 @@
+Source project created.
+APK not built in this environment: Android SDK, Gradle, and adb are not installed. Open the project in Android Studio with JDK 17 and Android SDK Platform 35 to sync and build the APK.

@@ -1,58 +1,68 @@
-# Nayi Shuruaat 🌱
+# Nayi Shuruaat 365 – Android source project
 
-Nayi Shuruaat ek **native Android app** hai (Kotlin + Jetpack Compose + Material 3) jo naye safar
-shuru karne aur unhe roz ke chhote kadmon se continue karne me madad karta hai.
+A mobile-first, offline-first Android habit and routine tracker built with Kotlin and Jetpack Compose.
 
-> Ye build **UI-only** hai — saara data local dummy data hai (`data/MockData.kt`). Backend, login,
-> notifications aur Room/DataStore persistence abhi nahi hai; hooks uske liye already chhode gaye hain.
+## Included in this starter release
 
-## Design preview
+- Hindi and English UI labels
+- Dark, Light, and System appearance modes
+- Home dashboard with day count and today's checklist
+- Editable routines: add, edit, enable/disable, and delete custom routines
+- Default routines that become active progressively by journey day
+- Daily completion history stored locally on the device
+- Basic progress view, weekly completion bars, weight entries, and water logging
+- 12-month journey milestones
+- JSON backup export and restore using Android's document picker
 
-`preview/index.html` — app ke saare screens ka visual mockup (Home, Safar, Explore, Detail, Profile
-dark mode, Onboarding). Browser me kholiye ya:
+## Repository layout
 
-```bash
-python3 -m http.server 8000 --directory preview
+```
+app/src/main/java/com/nayishuruaat365/app/MainActivity.kt   # poora app (Compose UI + SharedPreferences store)
+app/src/main/res/                                           # app icon, colours, theme, app name
+app/build.gradle.kts                                        # module config (compileSdk 35, minSdk 26)
+.github/workflows/android.yml                               # CI: debug APK on every PR / push
+gradle/wrapper/gradle-wrapper.properties                    # Gradle 8.9 pin for Android Studio
 ```
 
-## Screens
+The whole UI lives in one Compose file on purpose: single-activity, no navigation library, one
+`AppData` state object that is serialised to SharedPreferences as JSON.
 
-| Screen | File | Kya karti hai |
-|---|---|---|
-| Onboarding | `ui/screens/OnboardingScreen.kt` | 3-page pager, Skip + aage badhein |
-| Ghar (Home) | `ui/screens/HomeScreen.kt` | Greeting, aaj ka focus + progress ring, week strip, tasks, quote, safar preview |
-| Safar list | `ui/screens/JourneysScreen.kt` | Filter chips, journey cards, FAB → template bottom sheet se naya safar |
-| Explore | `ui/screens/ExploreScreen.kt` | 30-day challenge grid, tap karke safar me add |
-| Safar detail | `ui/screens/JourneyDetailScreen.kt` | Milestones checklist (toggle → progress update), stats, CTA |
-| Profile | `ui/screens/ProfileScreen.kt` | Stats, consistency heat grid, dark mode + reminders switches |
+## Get a ready-to-install APK without a local Android SDK
 
-State ka single source of truth `ui/AppViewModel.kt` hai (in-memory); theme `ui/theme/` me hai.
-Reusable composables (`ProgressRing`, `StreakPill`, `TaskRow`, `JourneyCard`, `ChallengeCard`,
-`StatTile`, `PillChip`, `CheckToggle`) `ui/components/Components.kt` me hain.
+1. Push this branch (or merge the PR) to GitHub.
+2. Open **Actions → Build Android APK** — it runs on every pull request and on `main`/`master`.
+3. Open the finished run and download the **NayiShuruaat365-debug-apk** artifact.
+4. Unzip it and install `app-debug.apk` on the phone (allow "install unknown apps").
 
-## Requirements
+Locally: `gradle assembleDebug` (or Android Studio's **Build > Build APK(s)**).
+`./gradlew` is not committed, so run `gradle wrapper` once if you prefer the wrapper.
 
-- Android Studio Ladybug+ (AGP 8.7.3, Gradle 8.11.1 — wrapper included)
+## Build requirements
+
+- Android Studio Ladybug or newer (or a compatible recent Android Studio)
 - JDK 17
-- compileSdk 35, minSdk 26, targetSdk 35
+- Android SDK Platform 35
+- Gradle 8.9+ (Android Gradle Plugin 8.7.3 will use a compatible Gradle 8.x release)
 
-## Run
+Open this folder in Android Studio and allow Gradle sync. Then choose **Build > Build Bundle(s) / APK(s) > Build APK(s)**.
 
-```bash
-# Android Studio: File → Open → is folder ko choose karein, Gradle sync, then Run ▶
-# ya terminal se:
-./gradlew assembleDebug
-# APK: app/build/outputs/apk/debug/app-debug.apk
-```
+The APK output will be under `app/build/outputs/apk/debug/` for a debug build.
 
-> Note: `gradle/wrapper/gradle-wrapper.jar` repo me include nahi hai (binary). Android Studio pehli
-> baar khulte hi wrapper khud bana deta hai; ya `gradle wrapper` chala lein. Root me `gradle` /
-> `./gradlew` na ho to Android Studio se hi run karein.
+## Package details
 
-## Aage kya
+- Application ID: `com.nayishuruaat365.app`
+- Version: `1.0.0`
+- Minimum Android: API 26 (Android 8.0)
+- Target SDK: 35
 
-- [ ] Room/DataStore se persistence (tasks, journeys, streak)
-- [ ] WorkManager se reminders
-- [ ] Login + cloud sync
-- [ ] Journey create flow (custom title, emoji, duration)
-- [ ] Notifications + streak freeze
+## Data and privacy
+
+App data is stored locally in SharedPreferences as JSON. Backup creates a JSON file chosen by the user; restore imports a previously exported JSON backup. No account or cloud service is required.
+
+## Important scope notes
+
+This is the first functional source-code build, not a medical device. The included health routines are general habit prompts, not diagnoses or treatment instructions. Dental decay and persistent digestive symptoms should be assessed by qualified clinicians. The app does not currently provide scheduled OS notifications, automatic screen-time monitoring, cloud sync, or encrypted backup. Those can be added in a later release.
+
+## Build an APK with GitHub Actions (no local Android SDK needed)
+
+The project includes `.github/workflows/android.yml`. Upload/push the project to a GitHub repository on the `main` or `master` branch, then open **Actions → Build Android APK**. You can also select **Run workflow**. When the run succeeds, download the `NayiShuruaat365-debug-apk` artifact. This produces a debug APK for testing, not a Play Store release-signed APK.

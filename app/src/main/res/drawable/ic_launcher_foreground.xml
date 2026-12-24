@@ -4,21 +4,21 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <!-- Rising sun: a new beginning -->
+    <!-- Sprout: one small new beginning -->
     <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M54,30a6,6 0,1 1,0 12a6,6 0,1 1,0 -12z" />
+        android:strokeColor="#32C98B"
+        android:strokeWidth="5"
+        android:strokeLineCap="round"
+        android:pathData="M54,80L54,52" />
     <path
-        android:strokeColor="#FFFFFFFF"
+        android:fillColor="#32C98B"
+        android:pathData="M54,62C44,62 36,54 36,42C48,42 54,50 54,62Z" />
+    <path
+        android:fillColor="#5BE0A6"
+        android:pathData="M54,70C64,70 72,62 72,50C60,50 54,58 54,70Z" />
+    <path
+        android:strokeColor="#FFFFFF"
         android:strokeWidth="4"
         android:strokeLineCap="round"
-        android:pathData="M54,24L54,18M76,32L80,28M32,32L28,28" />
-    <path
-        android:fillColor="#FFFFFFFF"
-        android:pathData="M34,72a20,20 0,0 1,40 0z" />
-    <path
-        android:strokeColor="#FFFFFFFF"
-        android:strokeWidth="4"
-        android:strokeLineCap="round"
-        android:pathData="M30,80L78,80" />
+        android:pathData="M34,84L74,84" />
 </vector>
