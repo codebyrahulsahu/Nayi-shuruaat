@@ -41,7 +41,24 @@ jobs:
           gradle-version: '8.9'
 
       - name: Build debug APK
-        run: gradle assembleDebug --stacktrace --no-daemon
+        id: build
+        continue-on-error: true
+        run: |
+          set +e
+          gradle assembleDebug --no-daemon --console=plain --stacktrace > build.log 2>&1
+          status=$?
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+          tail -80 build.log
+          exit 0
+
+      - name: Surface build errors
+        if: steps.build.outputs.status != '0'
+        run: |
+          echo "Gradle exit: ${{ steps.build.outputs.status }}"
+          grep -E "^e: |^w: .*(error|Error)|error:|FAILURE:|What went wrong|Caused by:|Unresolved|not found" build.log | head -12 | while IFS= read -r line; do
+            echo "::error::$line"
+          done
+          exit 1
 
       - name: Show APK output
         run: ls -lh app/build/outputs/apk/debug/
